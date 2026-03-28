@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Sprint ⏱️</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background: #eef2f7;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        #timer {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Study Sprint ⏱️</h1>
+
+    <div id="timer">25:00</div>
+
+    <button onclick="startTimer()">Start</button>
+
+    <div id="status">Ready to focus 📚</div>
+
+    <script>
+        let time = 25 * 60;
+        let isStudy = true;
+        let interval;
+
+        function startTimer() {
+            clearInterval(interval);
+
+            interval = setInterval(() => {
+                let minutes = Math.floor(time / 60);
+                let seconds = time % 60;
+
+                document.getElementById("timer").innerText =
+                    minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+                time--;
+
+                if (time < 0) {
+                    if (isStudy) {
+                        time = 5 * 60;
+                        isStudy = false;
+                        document.getElementById("status").innerText = "Break Time ☕";
+                    } else {
+                        time = 25 * 60;
+                        isStudy = true;
+                        document.getElementById("status").innerText = "Study Time 📚";
+                    }
+                }
+
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
